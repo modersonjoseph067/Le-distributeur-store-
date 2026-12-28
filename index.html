@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LE DISTRIBUTEUR STORE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f5f8;color:#172033}
+header{background:#101b30;color:white;padding:20px;text-align:center}
+header h2{margin:0}
+.hero{background:#203e63;color:white;text-align:center;padding:55px 15px}
+.hero h1{font-size:30px}
+.hero p{line-height:1.6}
+.container{padding:20px;max-width:1000px;margin:auto}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:8px;margin-bottom:20px}
+h2{margin-top:25px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.product{background:white;border-radius:12px;padding:15px;text-align:center;box-shadow:0 2px 8px #ddd}
+.photo{font-size:48px;background:#e9edf5;padding:20px;border-radius:8px}
+.price{color:#16864c;font-weight:bold}
+button{background:#142c49;color:white;border:0;padding:12px;border-radius:7px;cursor:pointer}
+.product button{width:100%}
+#cart{background:white;padding:18px;margin-top:25px;border-radius:12px}
+footer{background:#101b30;color:white;text-align:center;padding:25px;margin-top:30px}
+@media(max-width:350px){.products{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>LE DISTRIBUTEUR STORE</h2>
+<p>Votre boutique en ligne en Haïti</p>
+</header>
+
+<section class="hero">
+<h1>Bienvenue chez nous !</h1>
+<p>Tout ce que vous cherchez, au même endroit.</p>
+<p>Découvrez nos produits et passez vos commandes facilement.</p>
+</section>
+
+<main class="container">
+<input id="search" placeholder="Rechercher un produit..." oninput="showProducts()">
+
+<h2>Nos produits</h2>
+<div class="products" id="products"></div>
+
+<section id="cart">
+<h2>🛒 Mon panier</h2>
+<div id="items">Votre panier est vide.</div>
+<h3>Total : <span id="total">0</span> GDS</h3>
+<button onclick="order()">Commander sur WhatsApp</button>
+</section>
+</main>
+
+<footer>
+<h3>LE DISTRIBUTEUR STORE</h3>
+<p>NatCash | MonCash</p>
+<p>Votre satisfaction, notre priorité.</p>
+<p>© 2026 LE DISTRIBUTEUR STORE</p>
+</footer>
+
+<script>
+const products=[
+{id:1,name:"Montre",price:2500,icon:"⌚"},
+{id:2,name:"Sac à main",price:3000,icon:"👜"},
+{id:3,name:"Chaussures",price:4500,icon:"👟"},
+{id:4,name:"Écouteurs",price:1800,icon:"🎧"},
+{id:5,name:"Téléphone",price:12000,icon:"📱"},
+{id:6,name:"Parfum",price:2200,icon:"🧴"}
+];
+
+let cart=[];
+
+function showProducts(){
+let search=document.getElementById("search").value.toLowerCase();
+let list=products.filter(p=>p.name.toLowerCase().includes(search));
+document.getElementById("products").innerHTML=list.map(p=>`
+<div class="product">
+<div class="photo">${p.icon}</div>
+<h3>${p.name}</h3>
+<p class="price">${p.price.toLocaleString("fr-FR")} GDS</p>
+<button onclick="add(${p.id})">Ajouter au panier</button>
+</div>`).join("");
+}
+
+function add(id){
+let p=products.find(x=>x.id===id);
+cart.push(p);
+showCart();
+}
+
+function showCart(){
+let total=cart.reduce((s,p)=>s+p.price,0);
+document.getElementById("items").innerHTML=cart.length?
+cart.map(p=>`<p>${p.name} - ${p.price} GDS</p>`).join("")
+:"Votre panier est vide.";
+document.getElementById("total").textContent=total.toLocaleString("fr-FR");
+}
+
+function order(){
+if(!cart.length){alert("Votre panier est vide.");return;}
+alert("La boutique doit encore être configurée avec votre numéro WhatsApp.");
+}
+
+showProducts();
+</script>
+</body>
+</html>
